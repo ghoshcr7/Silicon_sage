@@ -109,39 +109,6 @@ Type `exit`, `quit`, or `q` (or press Ctrl+C) to leave.
 
 ---
 
-## How to explain this in an interview
-
-- **C++ ↔ Python interop (vector search):** "I wrote the cosine-similarity
-  top-K search in C++17 and compiled it to a shared library. Python loads it
-  with `ctypes`, passing NumPy buffers as raw `float*` pointers — zero-copy.
-  This shows I can drop into C++ for the hot path while keeping orchestration
-  in Python."
-
-- **RAG pipeline:** "Datasheets are parsed with PyMuPDF, chunked into ~400-word
-  windows with 50-word overlap, embedded with all-MiniLM-L6-v2 (384-d), and
-  persisted as `.npy` + `.pkl`. At query time I embed the question and run the
-  C++ top-K over each chip's matrix, then pool and re-rank."
-
-- **MCP tool server:** "A FastAPI server exposes three tools —
-  `search_datasheet`, `get_register_info`, `compare_chips` — as HTTP endpoints,
-  mirroring the Model Context Protocol's tool pattern. Agents call tools instead
-  of touching the retriever directly, so the boundary is clean and swappable."
-
-- **AI agents + router:** "A keyword router classifies each question and
-  dispatches to a specialist agent (Datasheet / Register / Compare). Each agent
-  gathers context via MCP tools, builds a grounded prompt, and calls the LLM."
-
-- **Local LLM (MLX):** "Inference runs on-device with MLX using a 4-bit
-  quantized Llama 3.2 1B. The model loads lazily and answers strictly from the
-  retrieved context, citing the source chip and page — so answers are grounded,
-  not hallucinated."
-
-- **Why it matters for hardware validation:** "It's the kind of tool I'd want
-  during reset/power-management bring-up — instant, cited lookups across many
-  datasheets without leaking anything to the cloud."
-
----
-
 ## Project Layout
 
 ```
